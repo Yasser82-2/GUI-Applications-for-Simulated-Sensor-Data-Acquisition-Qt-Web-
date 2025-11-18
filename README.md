@@ -1,0 +1,1 @@
+# GUI-Applications-for-Simulated-Sensor-Data-Acquisition-Qt-Web-
