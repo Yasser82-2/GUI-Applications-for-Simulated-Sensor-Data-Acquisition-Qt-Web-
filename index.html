@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Capteurs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Monitoring Température & Humidité</h1>
+
+    <div class="status-box">
+      <div id="status-text">Déconnecté</div>
+      <div id="connection-status">Serveur: ? | Python: ?</div>
+      <div style="margin-top:8px;">
+        <a class="btn btn-primary" href="/logout">Se déconnecter</a>
+      </div>
+    </div>
+
+    <!-- Graphes en haut -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h4>Température</h4>
+        <canvas id="chart-temp" height="120"></canvas>
+      </div>
+      <div class="chart-card">
+        <h4>Humidité</h4>
+        <canvas id="chart-hum" height="120"></canvas>
+      </div>
+    </div>
+
+    <!-- Paramètre d’historique simplifié -->
+    <div class="history-inline">
+      <label for="history-range">Période</label>
+      <select id="history-range">
+        <option value="7d">Semaine</option>
+        <option value="30d">Mois</option>
+        <option value="90d">3 mois</option>
+        <option value="180d">6 mois</option>
+      </select>
+      <button id="btn-history-refresh" class="btn btn-outline">Rafraîchir</button>
+    </div>
+
+    <div class="data-display">
+      <div class="data-item">
+        <h3>Température</h3>
+        <div id="temperature-value" class="value">-- °F</div>
+      </div>
+      <div class="data-item">
+        <h3>Humidité</h3>
+        <div id="humidity-value" class="value">-- %</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-read-single" class="btn btn-accent">Lire 1 fois</button>
+      <button id="btn-read-10" class="btn btn-accent">Lire 10 fois</button>
+      <button id="btn-calculate-stats" class="btn btn-outline">Calculer stats</button>
+      <button id="btn-toggle-unit" class="btn btn-outline">°F / °C</button>
+      <button id="btn-start-sim" class="btn btn-primary">Démarrer simulation</button>
+      <button id="btn-stop-sim" class="btn btn-danger">Arrêter simulation</button>
+    </div>
+
+    <div class="alarm-settings">
+      <h3>Seuils d'alarme</h3>
+      <div class="inputs" style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div>
+          <label for="temp-alarm">Température (°F)</label>
+          <input id="temp-alarm" type="number" step="0.1" value="85">
+        </div>
+        <div>
+          <label for="hum-alarm">Humidité (%)</label>
+          <input id="hum-alarm" type="number" step="0.1" value="75">
+        </div>
+        <button id="btn-set-alarm" class="btn btn-primary">Mettre à jour</button>
+      </div>
+    </div>
+
+    <div class="alarm-box alarm-ok" id="alarm-status">
+      <h3>Alarme</h3>
+      <div id="alarm-message">OK</div>
+    </div>
+
+    <div class="statistics-box">
+      <h3>Statistiques (10 derniers)</h3>
+      <div id="statistics-display" class="stats-grid">
+        <div>
+          <h4>Humidité</h4>
+          <div>Min: <span id="hum-min">--</span></div>
+          <div>Max: <span id="hum-max">--</span></div>
+          <div>Moy: <span id="hum-avg">--</span></div>
+        </div>
+        <div>
+          <h4>Température</h4>
+          <div>Min: <span id="temp-min">--</span></div>
+          <div>Max: <span id="temp-max">--</span></div>
+          <div>Moy: <span id="temp-avg">--</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="info-messages" class="info-box" style="display:none;"></div>
+
+    <div class="quit-section" style="margin-top:16px;">
+      <button id="btn-quit" class="btn btn-danger">Quitter le serveur</button>
+    </div>
+  </div>
+
+  <script src="/static/charts.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
